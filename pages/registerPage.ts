@@ -10,6 +10,7 @@ export class registerPage {
     readonly loginNameInput: Locator;
     readonly loginPasswordInput: Locator;
     readonly loginButton: Locator;
+    readonly loginNegativeMessage: Locator;
 
     constructor(page: Page) {
         this.title= page.getByRole('heading', {name: /new user signup/i});
@@ -20,6 +21,7 @@ export class registerPage {
         this.loginNameInput = page.locator('[data-qa="login-email"]');
         this.loginPasswordInput = page.locator('[data-qa="login-password"]');
         this.loginButton = page.locator('[data-qa="login-button"]');
+        this.loginNegativeMessage= page.locator('p', {hasText: 'Your email or password is incorrect!'});
     }
 
     async verifyTitle (){
@@ -28,6 +30,10 @@ export class registerPage {
     
     async verifyLoginText (){
         await expect(this.loginText).toBeVisible();
+    }
+
+    async verifyLoginErrorText(){
+        await expect(this.loginNegativeMessage);
     }
 
     async enterInformation(name: string, email: string){
