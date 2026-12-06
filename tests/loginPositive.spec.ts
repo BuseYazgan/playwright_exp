@@ -12,7 +12,7 @@ test.describe('Home Page items', () => {
 
   const user = {
     name: 'Buze',
-    email: 'buzeg@test.com',
+    email: 'buzze@test.com',
     password: 'Buze2005',
   };
 

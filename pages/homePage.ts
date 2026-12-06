@@ -7,6 +7,7 @@ export class homePage extends basePage {
   readonly deleteAccountLink: Locator;
   readonly accountDeletedText: Locator;
   readonly continueButton: Locator;
+  readonly logoutButton: Locator;
 
   constructor(page: Page) {
     super(page); 
@@ -15,6 +16,7 @@ export class homePage extends basePage {
     this.deleteAccountLink = page.getByRole('link', { name: 'Delete Account' });
     this.accountDeletedText = page.locator('[data-qa="account-deleted"]');
     this.continueButton = page.locator('[data-qa="continue-button"]');
+    this.logoutButton = page.getByRole('link', { name: 'Logout' });
   }
 
   async checkHomePage(){
@@ -40,5 +42,9 @@ export class homePage extends basePage {
 
   async clickContinueButton() {
     await this.continueButton.click();
+  }
+
+  async clickLogoutButton() {
+    await this.logoutButton.click();
   }
 }
