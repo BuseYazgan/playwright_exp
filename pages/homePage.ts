@@ -2,6 +2,9 @@ import { Page, Locator, expect } from '@playwright/test';
 import { basePage } from '../pages/basePage'; 
 
 export class homePage extends basePage {
+  static checkHomePage() {
+      throw new Error('Method not implemented.');
+  }
   readonly homeLink: Locator;
   readonly loggedInUser: Locator;
   readonly deleteAccountLink: Locator;
