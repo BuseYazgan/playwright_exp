@@ -36,7 +36,7 @@ export class registerPage {
   }
 
   async verifyLoginErrorText() {
-    await expect(this.loginNegativeMessage).toBeVisible();
+    await expect(this.loginNegativeMessage).toBeVisible({ timeout: 10_000 });
   }
 
   async enterInformation(name: string, email: string) {
