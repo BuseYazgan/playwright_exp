@@ -47,8 +47,11 @@ export class contactUsPage {
 }
 
 async clickSubmitAndConfirm(): Promise<void> {
-  this.page.once('dialog', dialog => dialog.accept());
+  const dialogPromise = this.page
+    .waitForEvent('dialog')
+    .then(dialog => dialog.accept());
   await this.submitButton.click();
+  await dialogPromise;
 }
 
 async verifySuccessMessage(): Promise<void> {
