@@ -60,7 +60,10 @@ async verifySuccessMessage(): Promise<void> {
 
 
   async clickOnHomeButton() {
-    await this.homeButton.click();
-    await expect(this.page).toHaveURL('https://automationexercise.com/');
+  await this.homeButton.click();
+  if (this.page.url().includes('#google_vignette')) {
+    await this.page.goto('https://www.automationexercise.com/');
   }
+ await expect(this.page).toHaveURL(/^https:\/\/(www\.)?automationexercise\.com\/?$/);
+}
 }
