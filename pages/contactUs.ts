@@ -1,7 +1,9 @@
 import { Page, Locator, expect } from '@playwright/test';
+import { Navbar } from '../components/Navbar';
 
 export class contactUsPage {
   readonly page: Page;
+  readonly navbar: Navbar;
   readonly contactUsButton: Locator;
   readonly contactUsText: Locator;
   readonly nameInput: Locator;
@@ -15,7 +17,8 @@ export class contactUsPage {
 
   constructor(page: Page) {
     this.page = page;
-    this.contactUsButton = page.getByRole('link', { name: 'Contact Us' });
+    this.navbar = new Navbar(page);
+    this.contactUsButton = this.navbar.contactUs;
     this.contactUsText = page.getByRole('heading', {name: /get in touch/i});
     this.nameInput = page.locator('[data-qa="name"]');
     this.emailInput = page.locator('[data-qa="email"]');
@@ -28,7 +31,7 @@ export class contactUsPage {
   }
 
   async clickOnContactUsButton() {
-    await this.contactUsButton.click();
+    await this.navbar.goToContactUs();
   }
 
   async verifyContactUsText() {

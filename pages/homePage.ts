@@ -2,24 +2,21 @@ import { Page, Locator, expect } from '@playwright/test';
 import { basePage } from '../pages/basePage'; 
 
 export class homePage extends basePage {
-  static checkHomePage() {
-      throw new Error('Method not implemented.');
-  }
   readonly homeLink: Locator;
   readonly loggedInUser: Locator;
-  readonly deleteAccountLink: Locator;
+  readonly deleteAccount: () => Promise<void>;
   readonly accountDeletedText: Locator;
   readonly continueButton: Locator;
   readonly logoutButton: Locator;
 
   constructor(page: Page) {
     super(page); 
-    this.homeLink = page.getByRole('link', { name: 'Home' }); 
+    this.homeLink = this.navbar.home;
     this.loggedInUser = page.getByText('Logged in as'); 
-    this.deleteAccountLink = page.getByRole('link', { name: 'Delete Account' });
+    this.deleteAccount = () => this.navbar.deleteAccount();
     this.accountDeletedText = page.locator('[data-qa="account-deleted"]');
     this.continueButton = page.locator('[data-qa="continue-button"]');
-    this.logoutButton = page.getByRole('link', { name: 'Logout' });
+    this.logoutButton = this.navbar.logout;
   }
 
   async checkHomePage(){
@@ -35,8 +32,8 @@ export class homePage extends basePage {
     await expect(this.loggedInUser).toHaveText(`Logged in as ${name}`);
   }
 
-  async deleteAccount() {  
-    await this.deleteAccountLink.click();
+  async deleteAccountLink() {  
+    await this.deleteAccount();
    }
 
   async AccountDeletedVerification() {
@@ -48,6 +45,6 @@ export class homePage extends basePage {
   }
 
   async clickLogoutButton() {
-    await this.logoutButton.click();
+    await this.navbar.logoutUser();
   }
 }

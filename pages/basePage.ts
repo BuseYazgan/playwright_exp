@@ -1,23 +1,20 @@
 import { Page, Locator } from '@playwright/test';
+import { Navbar } from '../components/Navbar';
 
 export class basePage {
   readonly page: Page;
-  readonly registerButton: Locator;
-  readonly testCasesButton: Locator;
+  readonly navbar: Navbar;
 
   constructor(page: Page) {
     this.page = page;
-    this.registerButton = page.getByRole('link', { name: 'Signup / Login' });
-    this.testCasesButton = page.getByRole('banner').getByRole('link', {
-      name: /Test Cases/i,
-    });
+    this.navbar = new Navbar(page);
   }
 
   async registerButtonClick() {
-    await this.registerButton.click();
+    await this.navbar.goToSignupLogin();
   }
 
   async testCasesButtonClick() {
-    await this.testCasesButton.click();
+    await this.navbar.goToTestCases();
   }
 }
