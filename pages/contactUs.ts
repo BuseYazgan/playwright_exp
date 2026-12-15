@@ -1,4 +1,5 @@
 import { Page, Locator, expect } from '@playwright/test';
+import type { Dialog } from '@playwright/test';
 import { Navbar } from '../components/Navbar';
 
 export class contactUsPage {
@@ -47,11 +48,13 @@ export class contactUsPage {
 }
 
 async clickSubmitAndConfirm(): Promise<void> {
-  const dialogPromise = this.page
-    .waitForEvent('dialog')
-    .then(dialog => dialog.accept());
-  await this.submitButton.click();
-  await dialogPromise;
+  const dialogHandler = (dialog: Dialog) => dialog.accept();
+  this.page.on('dialog', dialogHandler);
+  try {
+    await this.submitButton.click();
+  } finally {
+    this.page.off('dialog', dialogHandler);
+  }
 }
 
 async verifySuccessMessage(): Promise<void> {

@@ -1,5 +1,4 @@
-import { test, expect } from '@playwright/test';
-import type { Page } from '@playwright/test';
+import { test } from '@playwright/test';
 import { homePage } from '../pages/homePage'; 
 import { basePage } from '../pages/basePage';
 import { registerPage } from '../pages/registerPage';
@@ -12,7 +11,6 @@ test.describe('Home Page items', () => {
   let RegisterPage: registerPage;
   let RegisterDetailPage: registerDetailPage;
   let AccountCreatedPage: accountCreatedPage;
-  let page: Page;
 
   const user = {
     name: 'Buze',
@@ -33,26 +31,20 @@ test.describe('Home Page items', () => {
     mobileNumber: '1234567890'
   };
 
-  test.beforeAll(async ({ browser }) => {
-    page = await browser.newPage();
+  test('registers, verifies, and deletes the account', async ({ page }) => {
     await page.goto('https://automationexercise.com/');
     
-    HomePage = new homePage(page);
-    BasePage = new basePage(page);
-    RegisterPage = new registerPage(page);
-    RegisterDetailPage = new registerDetailPage(page);
-    AccountCreatedPage = new accountCreatedPage(page);
-  });
+    const HomePage = new homePage(page);
+    const BasePage = new basePage(page);
+    const RegisterPage = new registerPage(page);
+    const RegisterDetailPage = new registerDetailPage(page);
+    const AccountCreatedPage = new accountCreatedPage(page);
 
-  test.afterAll(async () => {
-    await page.close();
-  });
-
-  test('get started link', async () => {
+    await test.step('Verify the home page', async () => {
     await HomePage.checkHomePage(); 
-  });
+    });
 
-  test('SignUp/Login steps', async () => {
+    await test.step('Create an account', async () => {
     await BasePage.registerButtonClick();
     await RegisterPage.verifyTitle();
     await RegisterPage.enterInformation(user.name, user.email);
@@ -60,22 +52,20 @@ test.describe('Home Page items', () => {
     await RegisterDetailPage.verifyNameAndEmail(user.name, user.email);
     await RegisterDetailPage.enterRegisterDetail(user.password, user.birthDay, user.birthMonth, user.birthYear, user.firstName, user.lastName, user.company, user.address1, user.address2, user.country, user.state, user.city, user.zipcode, user.mobileNumber);
     await RegisterDetailPage.clickCreateAccountButton();
-  });
+    });
 
-  test('Account Created Verification', async () => {
+    await test.step('Verify account creation and login', async () => {
     await AccountCreatedPage.AccountCreatedVerification();
     await AccountCreatedPage.clickContinueButton();
-  });
-
-   test('LoggedIn User Verification', async () => {
     await HomePage.loggedInUserVerification(user.name);
-  });
+    });
 
-  test('Deleting the account', async () => {
+    await test.step('Delete the account', async () => {
     await HomePage.deleteAccount();
     await HomePage.AccountDeletedVerification();
     await HomePage.clickContinueButton();
     await HomePage.checkHomePage();
+    });
   });
 
 });
