@@ -1,17 +1,11 @@
 import { test } from '@playwright/test';
-import type { Page } from '@playwright/test'; 
-import { basePage } from '../pages/basePage';
-import { registerPage } from '../pages/registerPage';
 import {contactUsPage} from '../pages/contactUs';
 import {homePage} from '../pages/homePage';
 
-test.describe ('Logout', () => {
+test.describe('Contact Us', () => {
     
-  let BasePage : basePage;
-  let RegisterPage: registerPage;
   let ContactUsPage: contactUsPage;
   let HomePage: homePage;
-  let page: Page;
 
   const message = {
    name: 'testopesto',
@@ -22,17 +16,14 @@ test.describe ('Logout', () => {
 
  }
 
-  test.beforeAll(async ({ browser }) => {
-    page = await browser.newPage();
+  test.beforeEach(async ({ page }) => {
     await page.goto('https://automationexercise.com/');
 
-    BasePage = new basePage(page);
-    RegisterPage = new registerPage(page);
     ContactUsPage = new contactUsPage(page);
     HomePage = new homePage(page);
   });
 
-  test('Contact Us submission returns Home after confirmation', async () => {
+  test('Contact Us submission returns Home after confirmation', async ({ page }) => {
     const overloadedHeading = page.getByRole('heading', {
       name: /this website is under heavy load/i,
     });
