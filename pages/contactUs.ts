@@ -52,6 +52,7 @@ async clickSubmitAndConfirm(): Promise<void> {
   this.page.on('dialog', dialogHandler);
   try {
     await this.submitButton.click();
+    await expect(this.successMessage).toBeVisible({ timeout: 15_000 });
   } finally {
     this.page.off('dialog', dialogHandler);
   }
