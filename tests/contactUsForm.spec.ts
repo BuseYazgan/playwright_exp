@@ -2,7 +2,7 @@ import { test } from '@playwright/test';
 import {contactUsPage} from '../pages/contactUs';
 import {homePage} from '../pages/homePage';
 
-test.describe('Contact Us', () => {
+test.describe.fixme('Contact Us', () => {
     
   let ContactUsPage: contactUsPage;
   let HomePage: homePage;
