@@ -25,6 +25,7 @@ test.describe('Home Page items', () => {
     await page.waitForURL(/\/products\/?$/);
     await ProductsPage.verifyAllProductsDisplayed();
     await ProductsPage.clickViewFirstProduct();
+    await page.waitForURL(/\/product_details\/\d+\/?$/);
     await ProductsPage.verifyFirstProductDetailsDisplayed();
   });
 
