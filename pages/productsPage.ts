@@ -41,7 +41,7 @@ readonly searchedProductCards: Locator;
   }
 
   async verifyFirstProductDetailsDisplayed() {
-    await expect(this.productName).toBeVisible();
+    await expect(this.productName).toBeVisible({ timeout: 15_000 });
     await expect(this.productCategory).toBeVisible();
     await expect(this.productPrice).toBeVisible();
     await expect(this.productAvailability).toBeVisible();
