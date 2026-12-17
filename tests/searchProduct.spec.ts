@@ -27,7 +27,7 @@ test.describe('Search Product', () => {
 
   test('Verify Products and product details', async ({ page }) => {
     await navbar.goToProducts();
-    await page.waitForURL(/\/products\/?$/);
+    await page.waitForURL(/\/products\/?$/, { waitUntil: 'domcontentloaded' });
     await ProductsPage.verifyAllProductsDisplayed();
     await ProductsPage.searchForProduct(product.name);
     await ProductsPage.verifySearchedProductsDisplayed(product.name);

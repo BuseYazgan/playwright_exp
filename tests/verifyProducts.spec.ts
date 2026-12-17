@@ -22,10 +22,10 @@ test.describe('Home Page items', () => {
 
  test('Verify Products and product details', async ({ page }) => {
     await navbar.goToProducts();
-    await page.waitForURL(/\/products\/?$/);
+    await page.waitForURL(/\/products\/?$/, { waitUntil: 'domcontentloaded' });
     await ProductsPage.verifyAllProductsDisplayed();
     await ProductsPage.clickViewFirstProduct();
-    await page.waitForURL(/\/product_details\/\d+\/?$/);
+    await page.waitForURL(/\/product_details\/\d+\/?$/, { waitUntil: 'domcontentloaded' });
     await ProductsPage.verifyFirstProductDetailsDisplayed();
   });
 
