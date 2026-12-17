@@ -45,4 +45,8 @@ export class homePage extends basePage {
   async clickContinueButton() {
     await this.continueButton.click();
   }
+
+  async clickLogoutButton() {
+    await this.navbar.logoutUser();
+  }
 }
