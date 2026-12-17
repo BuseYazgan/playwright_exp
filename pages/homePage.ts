@@ -6,8 +6,10 @@ import { Navbar } from '../components/Navbar';
 export class homePage extends basePage {
   readonly homeLink: Locator;
   readonly loggedInUser: Locator;
+  readonly deleteAccount: () => Promise<void>;
   readonly accountDeletedText: Locator;
   readonly continueButton: Locator;
+  readonly logoutButton: Locator;
   readonly footer: Footer;
   readonly navBar: Navbar;
 
@@ -15,8 +17,10 @@ export class homePage extends basePage {
     super(page); 
     this.homeLink = this.navbar.home;
     this.loggedInUser = page.getByText('Logged in as'); 
+    this.deleteAccount = () => this.navbar.deleteAccount();
     this.accountDeletedText = page.locator('[data-qa="account-deleted"]');
     this.continueButton = page.locator('[data-qa="continue-button"]');
+    this.logoutButton = this.navbar.logout;
     this.footer = new Footer(page);
     this.navBar = new Navbar(page);
   }
@@ -35,7 +39,7 @@ export class homePage extends basePage {
   }
 
   async deleteAccountLink() {  
-    await this.navbar.deleteAccount();
+    await this.deleteAccount();
    }
 
   async AccountDeletedVerification() {
