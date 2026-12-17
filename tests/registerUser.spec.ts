@@ -8,7 +8,6 @@ import {accountCreatedPage} from '../pages/accountCreatedPage';
 test.describe('Home Page items', () => {
   const user = {
     name: 'Buze',
-    email: 'buzegg@test.com',
     password: 'Buze2005',
     birthDay: '10',
     birthMonth: 'August',
@@ -26,6 +25,7 @@ test.describe('Home Page items', () => {
   };
 
   test('registers, verifies, and deletes the account', async ({ page }) => {
+    const email = `buzegg-${Date.now()}@test.com`;
     await page.goto('https://automationexercise.com/');
     
     const HomePage = new homePage(page);
@@ -41,9 +41,9 @@ test.describe('Home Page items', () => {
     await test.step('Create an account', async () => {
       await BasePage.registerButtonClick();
       await RegisterPage.verifyTitle();
-      await RegisterPage.enterInformation(user.name, user.email);
+      await RegisterPage.enterInformation(user.name, email);
       await RegisterPage.clickOnSignUpButton();
-      await RegisterDetailPage.verifyNameAndEmail(user.name, user.email);
+      await RegisterDetailPage.verifyNameAndEmail(user.name, email);
       await RegisterDetailPage.enterRegisterDetail(user.password, user.birthDay, user.birthMonth, user.birthYear, user.firstName, user.lastName, user.company, user.address1, user.address2, user.country, user.state, user.city, user.zipcode, user.mobileNumber);
       await RegisterDetailPage.clickCreateAccountButton();
     });

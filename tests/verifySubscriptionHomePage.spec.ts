@@ -1,9 +1,7 @@
 import { test } from '@playwright/test';
-import { homePage } from '../pages/homePage'; 
-import { productsPage } from '../pages/productsPage';
-import { Navbar } from '../components/Navbar';
+import { homePage } from '../pages/homePage';
 
-test.describe('Home Page items', () => {
+test.describe('User get subscription from the Home Page', () => {
   let HomePage : homePage;
     const user={
      email: "buze@test.com"
@@ -19,10 +17,10 @@ test.describe('Home Page items', () => {
     await HomePage.checkHomePage(); 
   });
 
- test('Verify Products and product details', async ({ page }) => {
-    await HomePage.scrollDownToFooter();
-    await HomePage.verifyTextSubscription();
-    await HomePage.subscribingFromHomePage(user.email);
+ test('Verify subscription from home page', async ({ page }) => {
+    await HomePage.footer.scrollDownToFooter();
+    await HomePage.footer.verifyTextSubscription();
+    await HomePage.footer.subscribingFromFooter(user.email);
   });
 
 });

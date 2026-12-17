@@ -22,7 +22,7 @@ test.describe('Home Page items', () => {
 
   test('Viewing test cases', async ({ page }) => {
     await BasePage.testCasesButtonClick();
-    await page.waitForURL(/\/test_cases\/?$/);
+    await page.waitForURL(/\/test_cases\/?$/, { waitUntil: 'domcontentloaded' });
     await TestCasesPage.verifyHeader();
   });
 
