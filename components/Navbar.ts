@@ -1,6 +1,9 @@
 import { Locator, Page } from '@playwright/test';
 
 export class Navbar {
+  scrollDownToFooter() {
+      throw new Error('Method not implemented.');
+  }
   readonly home: Locator;
   readonly products: Locator;
   readonly cart: Locator;

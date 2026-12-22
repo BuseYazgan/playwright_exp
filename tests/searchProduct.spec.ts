@@ -1,11 +1,11 @@
 import { test } from '@playwright/test';
 import { homePage } from '../pages/homePage'; 
-import { productsPage } from '../pages/productsPage';
+import { ProductsPage } from '../pages/productsPage';
 import { Navbar } from '../components/Navbar';
 
 test.describe('Search Product', () => {
   let HomePage : homePage;
-  let ProductsPage: productsPage;
+  let products: ProductsPage;
   let navbar: Navbar;
   
   const product = {
@@ -17,7 +17,7 @@ test.describe('Search Product', () => {
     await page.goto('https://automationexercise.com/');
     
     HomePage = new homePage(page);
-    ProductsPage = new productsPage(page);
+    products = new ProductsPage(page);
     navbar = new Navbar(page);
   });
 
@@ -27,10 +27,10 @@ test.describe('Search Product', () => {
 
   test('Verify Products and product details', async ({ page }) => {
     await navbar.goToProducts();
-    await page.waitForURL(/\/products\/?$/);
-    await ProductsPage.verifyAllProductsDisplayed();
-    await ProductsPage.searchForProduct(product.name);
-    await ProductsPage.verifySearchedProductsDisplayed(product.name);
+    await page.waitForURL(/\/products\/?$/, { waitUntil: 'domcontentloaded' });
+    await products.verifyAllProductsDisplayed();
+    await products.searchForProduct(product.name);
+    await products.verifyProductsDisplayed(product.name);
   });
 
 });
